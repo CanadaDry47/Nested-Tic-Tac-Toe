@@ -91,6 +91,10 @@ mvn test
 
 Dependencies are passed through constructors. The application entry points assemble the game, strategies, and listeners.
 
+## Test coverage
+
+<img src="Coverage.png" alt="Test coverage report" width="500">
+
 ## Minimax result
 
 This was my hard-fought win against the depth 4 Minimax AI.

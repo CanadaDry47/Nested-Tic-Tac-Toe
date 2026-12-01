@@ -78,6 +78,11 @@ public class Game implements GameState {
         return moves;
     }
 
+    @Override
+    public Optional<Player> cellOwner(Position boardPosition, Position cellPosition) {
+        return board.get(boardPosition).get(cellPosition).getWinner();
+    }
+
     public void play(Move move) {
         if (board.isResolved()) {
             throw new IllegalMoveException("Game is already over");

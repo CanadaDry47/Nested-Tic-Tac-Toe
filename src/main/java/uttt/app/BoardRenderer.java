@@ -10,8 +10,10 @@ public class BoardRenderer {
 
     public String render(MetaBoard meta) {
         StringBuilder sb = new StringBuilder();
+        sb.append("  A B C | D E F | G H I\n");
         for (int bigRow = 0; bigRow < Position.SIZE; bigRow++) {
             for (int smallRow = 0; smallRow < Position.SIZE; smallRow++) {
+                sb.append(bigRow * Position.SIZE + smallRow + 1).append(" ");
                 for (int bigCol = 0; bigCol < Position.SIZE; bigCol++) {
                     SmallBoard small = meta.get(new Position(bigRow, bigCol));
                     for (int smallCol = 0; smallCol < Position.SIZE; smallCol++) {
@@ -23,7 +25,7 @@ public class BoardRenderer {
                 }
                 sb.append('\n');
             }
-            if (bigRow < Position.SIZE - 1) sb.append("------+-------+------\n");
+            if (bigRow < Position.SIZE - 1) sb.append("  ------+-------+------\n");
         }
         return sb.toString();
     }
